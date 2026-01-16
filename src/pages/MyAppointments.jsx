@@ -43,22 +43,25 @@ export default function MyAppointments() {
 
 
   return (
-    <div>
+    <div className="page">
       <h2>My Appointments</h2>
 
-      {appointments.length > 0 ? (appointments.map(app => (
+      {appointments.length > 0 ? (
+      <div className="horizontal-grid">
+      {appointments.map(app => (
         <div className="card" key={app._id}>
           <h3>{app.service.name}</h3>
           <p>{formatDate(app.date)} at {to12Hour(app.time)}</p>
           <p>Status: {app.status}</p>
 
           {app.status === "booked" && (
-            <button onClick={() => cancelAppointment(app._id)}>
+            <button onClick={() => cancelAppointment(app._id)} style={{ background: "#ef4444", marginTop: "10px" }}>
               Cancel Booking
             </button>
           )}
         </div>
-      ))
+      ))}
+    </div>
       ) : (
         <p style={{ color: "#777", marginTop: "20px" }}>
           No bookings found

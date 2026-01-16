@@ -46,12 +46,15 @@ export default function Availability() {
 
     return (
         <div className="page">
+          <div className="card" style={{ width: "100%", maxWidth: "none" }}>
 
             <h2>My Availability</h2>
 
             <h4>Working Days</h4>
+
+        <div style={{ display: "flex", alignItems: "center", gap: "24px", flexWrap: "nowrap" }}>
             {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"].map(day => (
-                <label key={day} style={{ display: "block" }}>
+                <label key={day} style={{ display: "flex", alignItems: "center", gap: "6px", cursor: "pointer", whiteSpace: "nowrap" }}>
                     <input
                         type="checkbox"
                         checked={data.workingDays.includes(day)}
@@ -60,6 +63,7 @@ export default function Availability() {
                     {" "}{day}
                 </label>
             ))}
+            </div>
 
             <h4 style={{ marginTop: "15px" }}>Working Time</h4>
 
@@ -67,6 +71,7 @@ export default function Availability() {
             <input
                 type="time"
                 value={data.startTime}
+                style={{ marginBottom: "10px" }}
                 onChange={e => setData({ ...data, startTime: e.target.value })}
             />
 
@@ -79,13 +84,14 @@ export default function Availability() {
 
             <div style={{ marginTop: "20px", fontSize: "14px", color: "#555" }}>
                 <strong>Current Availability:</strong>
-                <p>Days: {data.workingDays.join(", ") || "None"}</p>
-                <p>Time: {data.startTime || "--"} - {data.endTime || "--"}</p>
+                <p>Days: <strong>{data.workingDays.join(", ") || "None"}</strong></p>
+                <p>Time: <strong>{data.startTime || "--"} - {data.endTime || "--"}</strong></p>
             </div>
 
             <button onClick={save} style={{ marginTop: "15px" }}>
                 Save Availability
             </button>
+          </div>
         </div>
     );
 }

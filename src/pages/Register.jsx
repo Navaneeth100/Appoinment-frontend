@@ -26,35 +26,37 @@ export default function Register() {
   };
 
   return (
-    <div className="card">
-      <h2>Register</h2>
+    <div className="auth-page">
+      <div className="card">
+        <h2>Register</h2>
 
-      <form onSubmit={handleSubmit}>
-        <input name="name" placeholder="Name" onChange={handleChange} required />
-        <input name="email" placeholder="Email" onChange={handleChange} required />
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          onChange={handleChange}
-          required
-        />
+        <form onSubmit={handleSubmit}>
+          <input name="name" placeholder="Name" onChange={handleChange} required />
+          <input name="email" placeholder="Email" onChange={handleChange} required />
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            onChange={handleChange}
+            required
+          />
 
-        <select name="role" onChange={handleChange}>
-          <option value="user">User</option>
-          <option value="provider">Provider</option>
-        </select>
+          <select name="role" onChange={handleChange}>
+            <option value="user">User</option>
+            <option value="provider">Provider</option>
+          </select>
 
-        <button type="submit">Create Account</button>
+          <button type="submit">Create Account</button>
 
-        <p style={{ marginTop: "15px", textAlign: "center" }}>
-          Already have an account?{" "}
-          <Link to="/" style={{ color: "#4f46e5", fontWeight: 500 }}>
-            Login
-          </Link>
-        </p>
+          <p style={{ marginTop: "15px", textAlign: "center" }}>
+            Already have an account?{" "}
+            <Link to="/" style={{ color: "#4f46e5", fontWeight: 500 }}>
+              Login
+            </Link>
+          </p>
 
-      </form>
-    </div>
-  );
+        </form>
+      </div>
+      </div>
+      );
 }

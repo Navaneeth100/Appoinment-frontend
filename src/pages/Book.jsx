@@ -151,7 +151,7 @@ export default function Book() {
 
   return (
     <div className="page">
-      <div className="card">
+      <div className="card" style={{ maxWidth: "900px" }}>
         <h2>Book Appointment</h2>
 
         {service && (
@@ -165,10 +165,11 @@ export default function Book() {
           </>
         )}
 
-        <label>Select Date</label>
+        <label style={{ marginTop: "10px", display: "block", fontWeight: 500 }}>Select Date</label>
         <input
           type="date"
           value={date}
+          style={{ maxWidth: "250px" }}
           onChange={e => setDate(e.target.value)}
         />
 
@@ -197,7 +198,7 @@ export default function Book() {
             </div>
 
             {slots.length === 0 && (
-              <p style={{ marginTop: "10px", color: "#777" }}>
+              <p style={{ marginTop: "12px", color: "#dc2626", fontWeight: 500 }}>
                 No slots available for this date
               </p>
             )}

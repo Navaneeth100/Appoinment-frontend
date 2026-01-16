@@ -113,6 +113,7 @@ export default function Services() {
                   setEditingId(null);
                   setForm({ name: "", duration: "", price: "" });
                 }}
+                style={{ background: "#e5e7eb", color: "#111", marginTop: "10px" }}
               >
                 Cancel
               </button>

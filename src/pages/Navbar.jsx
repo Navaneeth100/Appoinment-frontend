@@ -24,7 +24,7 @@ export default function Navbar() {
 
                 {user.role === "user" && (
                     <>
-                        <Link to="/appointments">My Appointments</Link>
+                        <Link to="/appointments">Appointments</Link>
                     </>
                 )}
 
@@ -32,12 +32,12 @@ export default function Navbar() {
 
                 {user.role === "provider" && (
                     <>
-                        <Link to="/availability">My Availability</Link>
+                        <Link to="/availability">Availability</Link>
                         <Link to="/reports">Reports</Link>
                     </>
                 )}
 
-                <button onClick={logout} style={styles.logout}>
+                <button onClick={logout} style={styles.logout} onMouseOver={e => (e.target.style.opacity = 0.85)} onMouseOut={e => (e.target.style.opacity = 1)}>
                     Logout
                 </button>
             </div>
@@ -55,19 +55,25 @@ const styles = {
         color: "#fff"
     },
     logo: {
-        margin: 0
+        margin: 0,
+        fontWeight: 600,
+        letterSpacing: "0.5px"
     },
     links: {
         display: "flex",
-        gap: "40px",
-        alignItems: "center"
+        gap: "32px",
+        alignItems: "center",
+        fontSize: "15px"
     },
     logout: {
         background: "#ef4444",
         color: "#fff",
         border: "none",
-        padding: "6px 12px",
-        borderRadius: "6px",
-        cursor: "pointer"
+        padding: "6px 14px",
+        borderRadius: "999px",
+        fontSize: "15px",
+        cursor: "pointer",
+        transition: "opacity 0.2s",
+        marginTop: "-4px"
     }
 };

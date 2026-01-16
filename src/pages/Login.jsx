@@ -19,7 +19,7 @@ export default function Login() {
       localStorage.setItem("user", JSON.stringify(res.data.user));
       toast.success('Login Successfully!');
       setTimeout(() => {
-      navigate("/services");
+        navigate("/services");
       }, 1000)
     } catch {
       toast.error("Invalid email or password");
@@ -27,35 +27,37 @@ export default function Login() {
   };
 
   return (
-    <div className="card">
+    <div className="auth-page">
+      <div className="card">
 
-      <h2>Login</h2>
+        <h2>Login</h2>
 
-      <form onSubmit={handleSubmit}>
-        <input
-          name="email"
-          placeholder="Email"
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          onChange={handleChange}
-          required
-        />
+        <form onSubmit={handleSubmit}>
+          <input
+            name="email"
+            placeholder="Email"
+            onChange={handleChange}
+            required
+          />
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            onChange={handleChange}
+            required
+          />
 
-        <button type="submit">Login</button>
+          <button type="submit">Login</button>
 
-        <p style={{ marginTop: "15px", textAlign: "center" }}>
-          New User?{" "}
-          <Link to="/register" style={{ color: "#4f46e5", fontWeight: 500 }}>
-            Register
-          </Link>
-        </p>
+          <p style={{ marginTop: "15px", textAlign: "center" }}>
+            New User?{" "}
+            <Link to="/register" style={{ color: "#4f46e5", fontWeight: 500 }}>
+              Register
+            </Link>
+          </p>
 
-      </form>
+        </form>
+      </div>
     </div>
   );
 }
